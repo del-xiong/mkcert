@@ -67,6 +67,7 @@ const advancedUsage = `Advanced options:
 
 	-CAROOT
 	    Print the CA certificate and key storage location.
+	    On Windows, this defaults to the directory containing mkcert.exe.
 
 	$CAROOT (environment variable)
 	    Set the CA certificate and key storage location. (This allows
@@ -245,7 +246,9 @@ func getCAROOT() string {
 	var dir string
 	switch {
 	case runtime.GOOS == "windows":
-		dir = os.Getenv("LocalAppData")
+		exe, err := os.Executable()
+		fatalIfErr(err, "failed to locate mkcert.exe, set CAROOT to specify the CA directory")
+		return filepath.Dir(exe)
 	case os.Getenv("XDG_DATA_HOME") != "":
 		dir = os.Getenv("XDG_DATA_HOME")
 	case runtime.GOOS == "darwin":

@@ -181,7 +181,9 @@ export NODE_EXTRA_CA_CERTS="$(mkcert -CAROOT)/rootCA.pem"
 
 ### Changing the location of the CA files
 
-The CA certificate and its key are stored in an application data folder in the user home. You usually don't have to worry about it, as installation is automated, but the location is printed by `mkcert -CAROOT`.
+On Windows, mkcert stores `rootCA.pem` and `rootCA-key.pem` next to `mkcert.exe` by default, even when run from another directory. Use a private, writable directory and never share the key. To reuse an existing CA from an earlier build, set `CAROOT` to `%LOCALAPPDATA%\mkcert` before running mkcert.
+
+On other platforms, mkcert defaults to the user's application data folder. Run `mkcert -CAROOT` to print the active directory on any platform.
 
 If you want to manage separate CAs, you can use the environment variable `$CAROOT` to set the folder where mkcert will place and look for the local CA files.
 
